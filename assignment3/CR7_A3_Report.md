@@ -45,7 +45,7 @@ Why two modalities:
 ### 1.3 Multimodal EDA (Section 31)
 - **Pair counts:** 7,195 RGB–depth–mask triplets.
 - **Missing-modality rate:** **0%** at file level — `scripts/eda.py` checks that every `.jpg` has both `_depth.npy` and `_depth_mask.npy`.
-- **Within-sample missingness (pair quality):** valid LiDAR pixels average **98.1%–99.4%** indoors, **84.8%** for Outdoor-Level, and only **62.1%–62.2%** for Outdoor-Mid/High (sky returns lost). We treat samples with `< 65%` valid pixels as the *noisy-LiDAR* regime (200 of 1,100 test samples).
+- **Within-sample missingness (pair quality):** valid LiDAR pixels average **98.1%–99.4%** indoors, **84.8%** for Outdoor-Level, and only **62.1%–62.2%** for Outdoor-Mid/High (sky returns lost). We treat samples with `< 65%` valid pixels as the *noisy-LiDAR* regime (150 of 1,100 test samples).
 - **Mismatched pairs:** none possible by construction (same pose); visually spot-checked in Figure 2.
 - **Text length:** not applicable (no text modality).
 
@@ -210,7 +210,7 @@ All numbers come from `outputs/<run>/eval_{val,test}.json` and `train_summary.js
 ### 3.4 Comparison and Discussion
 - **E1 — Depth is the strongest single modality, and naive fusion does not help.** `depth_only` beats `rgb_only` by **+25.2 pts** Macro-F1 (90.84 vs 65.62) and by +25.1 pts in elevation accuracy (95.45 vs 70.36). The class definition is geometric (scanner pitch), and $\partial_y \tilde{d}$ measures it almost directly, so depth generalises across buildings; RGB must infer pitch from appearance and suffers from the shift to the unseen test building `00000`. Even for the *domain* sub-task depth is better (97.45% vs 90.91%), since outdoor range (9–15 m mean) and sky dropout are themselves strong cues. `simple_fusion` (71.30%) is far below `depth_only`: trained with a single CE loss, it fits the RGB branch, which reduces training loss faster, and largely ignores depth — confirmed by its collapse to **3.41%** Macro-F1 when depth is removed versus 44.77% when RGB is removed (§3.5). Hypothesis E1 is supported for depth dominance; fusion did **not** beat the best unimodal model.
 - **E2 — Improved fusion fixes naive fusion (+15.82 pts)** (71.30 → 87.12) and closes most of the gap to `depth_only` (−3.72 pts). Indoor-class F1 rises from 53–65% to 87–92%.
-- **Where fusion helps (outdoor, sparse LiDAR).** On `Outdoor-Mid` and `Outdoor-High`, where ~38% of laser returns are missing, `improved_fusion` is the best model (**85.27%** and **80.41%** F1; +1.36 and +6.78 pts over depth-only). On the 200 noisy-LiDAR test samples it reaches **91.92%** Macro-F1 (vs 89.66% for A1 and 91.09% for A2). RGB therefore adds information exactly where the geometry is incomplete.
+- **Where fusion helps (outdoor, sparse LiDAR).** On `Outdoor-Mid` and `Outdoor-High`, where ~38% of laser returns are missing, `improved_fusion` beats both unimodal models (**85.27%** and **80.41%** F1; +1.36 and +6.78 pts over depth-only; A1 reaches 84.44% and 82.54%). On the 150 noisy-LiDAR test samples it reaches **91.92%** Macro-F1 vs **80.39%** for depth-only (89.66% for A1, 91.09% for A2). RGB therefore adds information exactly where the geometry is incomplete.
 - **Where fusion hurts (indoor, clean LiDAR).** On indoor classes depth-only is near-perfect (96.7–97.2%) and every fusion model is lower (86.5–92.0% for Model 4): adding an RGB branch that generalises poorly across buildings injects noise into an already reliable decision.
 - **Which hypotheses are not supported.** The ablations (§3.6) show that the gain of Model 4 over simple fusion comes from **auxiliary supervision + modality dropout**, not from cross-attention or the gate. The learned gate also does not behave as designed: its mean RGB weight is **0.455** on clean-LiDAR samples and **0.402** on noisy ones, i.e. it shifts weight *away* from RGB when LiDAR is sparse.
 - **Conclusions we cannot draw yet.** With one seed and two test scenes, differences below ~2–3 pts (e.g. A1 90.64% vs depth-only 90.84%, or 91.92% vs 91.09% on noisy LiDAR) are within run-to-run and scene-to-scene variation and are not claimed as significant.
@@ -233,7 +233,7 @@ Test samples are grouped by whether each unimodal baseline is correct:
 
 **Missing-modality stress test (E5)** and LiDAR-validity breakdown (test Macro-F1):
 
-| Fusion model | Full test | Clean LiDAR (≥65%, n=900) | Noisy LiDAR (<65%, n=200) | Drop depth at test | Drop RGB at test |
+| Fusion model | Full test | Clean LiDAR (≥65%, n=950) | Noisy LiDAR (<65%, n=150) | Drop depth at test | Drop RGB at test |
 |---|---|---|---|---|---|
 | Simple fusion | 71.30% | 65.37% | 67.10% | 3.41% | 44.77% |
 | Improved fusion | 87.12% | 84.74% | **91.92%** | 59.36% | 73.24% |

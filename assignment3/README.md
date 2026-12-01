@@ -109,7 +109,7 @@ python scripts/make_report.py
 
 ### 4.4 Missing-Modality Stress Test & LiDAR Validity Regime Breakdown
 
-| Fusion Model | Full Test Macro-F1 | Clean LiDAR (≥65% valid, n=900) | Noisy LiDAR (<65% valid, n=200) | Drop Depth at Test (0% LiDAR) | Drop RGB at Test (0% RGB) |
+| Fusion Model | Full Test Macro-F1 | Clean LiDAR (≥65% valid, n=950) | Noisy LiDAR (<65% valid, n=150) | Drop Depth at Test (0% LiDAR) | Drop RGB at Test (0% RGB) |
 |---|---|---|---|---|---|
 | Simple Fusion: Late Concatenation | 71.30% | 65.37% | 67.10% | 3.41% | 44.77% |
 | Improved Fusion: Cross-Attn + Validity Gate | 87.12% | 84.74% | **91.92%** | 59.36% | 73.24% |
@@ -121,5 +121,5 @@ python scripts/make_report.py
 ## 5. Hardware & Software Environment
 
 - **GPU:** NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)
-- **Software:** Python `3.13.9`, PyTorch `2.14.0+cu130`, CUDA `13.0`, cuDNN `92400`, NumPy `2.5.3`
+- **Software:** Python `3.13.14`, PyTorch `2.14.0+cu130`, CUDA `13.0`, cuDNN `92400`, NumPy `2.5.3`
 - **Reproducibility:** `seed = 42`, `cudnn.deterministic = True`, `cudnn.benchmark = False`. All JSON/CSV run artifacts are tracked under `outputs/<run_name>/`.

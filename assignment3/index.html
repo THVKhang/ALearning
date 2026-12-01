@@ -204,7 +204,7 @@
     <tr><td><strong>Ablation 1: No Cross-Attn / No Validity Gate (Aux + Drop kept)</strong></td><td>978,258</td><td><strong>85.91%</strong></td><td><strong>83.91%</strong></td><td>92.00%</td><td>90.64%</td><td><strong>97.73%</strong></td><td>94.09%</td><td>112.2s (9.33s/ep)</td><td>5.117</td></tr>
     <tr><td>Ablation 2: No Aux Unimodal Loss / No Modality Drop</td><td>1,137,236</td><td>73.27%</td><td>73.76%</td><td>73.55%</td><td>74.74%</td><td>95.64%</td><td>76.36%</td><td>122.6s (10.21s/ep)</td><td>7.409</td></tr>
   </table>
-  <p class="note"><strong>Hardware &amp; Checkpoint Rule:</strong> Executed on an NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM, peak training VRAM &le; 0.25 GB), Python 3.13.9, PyTorch 2.14.0+cu130, seed 42. Best checkpoint selected strictly by highest validation Macro-F1.</p>
+  <p class="note"><strong>Hardware &amp; Checkpoint Rule:</strong> Executed on an NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM, peak training VRAM 0.43 GB for unimodal and 0.78&ndash;0.79 GB for fusion models), Python 3.13.14, PyTorch 2.14.0+cu130, seed 42. Best checkpoint selected strictly by highest validation Macro-F1.</p>
 
   <h3>5.2 Per-Class F1 Breakdown on the Held-Out Test Split (n = 1,100)</h3>
   <table>
@@ -228,7 +228,8 @@
   <h3>6.1 Why Unimodal B Excels Indoor While Improved Fusion Wins on Degraded-LiDAR Outdoor Classes (Section 29.1)</h3>
   <ul>
     <li><strong>Why overall Macro-F1 favors Depth-Geometry (90.84%) on clean indoor scenes:</strong> As Handbook Section 29.1 notes, multimodal performance is not guaranteed to exceed unimodal performance when one modality is invariant to scene shift and the other is domain-sensitive. On indoor rooms (`98.1%&ndash;99.4%` valid LiDAR pixels), physical surface slant $\partial_y \tilde{d}$ is a direct geometric invariant of camera pitch (`96.68%&ndash;97.22%` F1 for `depth_only`). By contrast, `rgb_only` (`65.62%` Macro-F1) suffers from cross-room appearance shift because the test split contains a single unseen indoor building (`scene_00000`) whose wall colors and furnishings differ from the 5 training rooms.</li>
-    <li><strong>Where Multimodal Fusion decisively beats both unimodal baselines:</strong> In `Outdoor-Mid (20-30°)` and `Outdoor-High (40-50°)` &mdash; where **37.8%&ndash;37.9% of LiDAR returns are lost to open sky** &mdash; `depth_only` degrades to `83.91%` and `73.63%` F1. Here, <strong>Improved Fusion achieves the highest F1 of any model: 85.27% on Outdoor-Mid (+1.36% over Depth, +13.56% over RGB) and 80.41% on Outdoor-High (+6.78% over Depth, +21.21% over RGB)</strong>, and ranks #1 across all noisy-LiDAR test pairs (`&lt;65%` valid returns, $n=200$) with **91.92% Macro-F1**.</li>
+    <li><strong>Where fusion beats both unimodal baselines:</strong> In `Outdoor-Mid (20-30°)` and `Outdoor-High (40-50°)` &mdash; where <strong>37.8%&ndash;37.9% of LiDAR returns are lost to open sky</strong> &mdash; `depth_only` degrades to `83.91%` and `73.63%` F1. Here <strong>Improved Fusion reaches 85.27% on Outdoor-Mid (+1.36 pts over Depth) and 80.41% on Outdoor-High (+6.78 pts over Depth)</strong>; Ablation 1 reaches 84.44% and 82.54%. On the 150 noisy-LiDAR test pairs (`&lt;65%` valid returns), Improved Fusion scores <strong>91.92% Macro-F1 vs. 80.39% for Depth-only</strong>. RGB therefore adds information exactly where the geometry is incomplete.</li>
+    <li><strong>Where fusion hurts:</strong> on indoor classes Depth-only is near-perfect (96.7%&ndash;97.2% F1) and every fusion model is lower (86.5%&ndash;92.0% for Improved Fusion), because the RGB branch generalises poorly to the unseen test building. Overall, <strong>no fusion model beats Depth-only on full-test Macro-F1</strong> (best: Ablation 1, 90.64% vs. 90.84%).</li>
     <li><strong>Diagnosing "Modality Laziness" in Naive Simple Fusion (`71.30%` vs. `87.12%` / `90.64%`):</strong> Without auxiliary unimodal losses, `simple_fusion` (`71.30%`) and `ablation_no_aux` (`74.74%`) quickly minimize training loss by memorizing training-scene RGB textures, starving the Depth encoder of gradient signal. Adding auxiliary per-modality supervision ($\lambda_{\text{aux}} = 0.3$) and training modality dropout ($p_{\text{drop}} = 0.15$) boosts test Macro-F1 by **+12.38 percentage points** (`74.74% &rarr; 87.12%` in `improved_fusion`) and **+19.34 percentage points** (`71.30% &rarr; 90.64%` in `ablation_no_gate`).</li>
   </ul>
 
@@ -247,7 +248,7 @@
       <td>41 (3.7%)</td>
       <td>27 / 41 (65.9%)</td>
       <td><strong>30 / 41 (73.2%)</strong></td>
-      <td>Occurs mainly on high-dropout outdoor sky views; the validity gate down-weights noisy Depth and trusts RGB in 73.2% of cases.</td>
+      <td>Occurs mainly on high-dropout outdoor sky views; Improved Fusion follows the correct RGB evidence in 73.2% of cases.</td>
     </tr>
     <tr>
       <td><strong>Conflict: Depth Correct, RGB Wrong</strong> (RGB &#10007;, Depth &#10003;)</td>
@@ -272,7 +273,7 @@
 
   <h3>6.3 Missing-Modality Stress Test &amp; Ablation Study (Section 29.2 &amp; 30)</h3>
   <table>
-    <tr><th>Fusion Configuration</th><th>Full Test Macro-F1</th><th>Clean LiDAR (&ge;65% valid, n=900)</th><th>Noisy LiDAR (&lt;65% valid, n=200)</th><th>Drop Depth at Test (0% LiDAR)</th><th>Drop RGB at Test (0% RGB)</th></tr>
+    <tr><th>Fusion Configuration</th><th>Full Test Macro-F1</th><th>Clean LiDAR (&ge;65% valid, n=950)</th><th>Noisy LiDAR (&lt;65% valid, n=150)</th><th>Drop Depth at Test (0% LiDAR)</th><th>Drop RGB at Test (0% RGB)</th></tr>
     <tr><td>Simple Fusion: Late Concatenation</td><td>71.30%</td><td>65.37%</td><td>67.10%</td><td>3.41%</td><td>44.77%</td></tr>
     <tr><td><strong>Improved Fusion: Cross-Attn + Validity Gate</strong></td><td>87.12%</td><td>84.74%</td><td><strong>91.92%</strong></td><td>59.36%</td><td>73.24%</td></tr>
     <tr><td><strong>Ablation 1: No Cross-Attn / No Validity Gate (Aux + Drop kept)</strong></td><td><strong>90.64%</strong></td><td><strong>87.99%</strong></td><td>89.66%</td><td><strong>63.99%</strong></td><td><strong>76.76%</strong></td></tr>
@@ -280,7 +281,8 @@
   </table>
   <ul>
     <li><strong>Takeaway 1 (Auxiliary Loss + Modality Dropout is essential for missing-modality resilience):</strong> When LiDAR fails completely at inference (`Drop Depth at Test = 0% LiDAR`), `Simple Fusion` collapses to **3.41% Macro-F1** and `Ablation 2` drops to **23.59%**, whereas `Improved Fusion` (**59.36%**) and `Ablation 1` (**63.99%**) retain nearly the full accuracy of the standalone `RGB-Only` model (`65.62%`) without retraining.</li>
-    <li><strong>Takeaway 2 (Cross-Attention + Validity Gate helps noisy outdoor LiDAR but slightly couples indoor features):</strong> Comparing `Improved Fusion` (`87.12%`) against `Ablation 1` (`90.64%`), spatial cross-attention + validity gating improves Macro-F1 on the noisy-LiDAR outdoor regime (`89.66% &rarr; 91.92%`), whereas on clean indoor LiDAR (`&ge;65%` valid), additive gating without cross-attention (`Ablation 1`, `87.99%`) avoids injecting unseen-room RGB style shift into the geometric branch.</li>
+    <li><strong>Takeaway 2 (Ablation 2: auxiliary loss + modality dropout are the key component):</strong> removing them drops validation Macro-F1 from 80.87% to 73.76% (&minus;7.11 pts) and test Macro-F1 from 87.12% to 74.74% (&minus;12.38 pts); the model then behaves like Simple Fusion and depends on RGB.</li>
+    <li><strong>Takeaway 3 (Ablation 1: cross-attention + validity gate do not help on this data):</strong> removing them <em>raises</em> validation Macro-F1 from 80.87% to 83.91% (+3.04 pts, the selection metric) and test Macro-F1 from 87.12% to 90.64%. They only give a small, not significant gain on the 150 noisy-LiDAR pairs (89.66% &rarr; 91.92%). The learned gate also does not behave as designed: its mean RGB weight is 0.455 on clean-LiDAR samples and 0.402 on noisy ones, i.e. it shifts weight <em>away</em> from RGB when LiDAR is sparse. Based on validation Macro-F1, <strong>Ablation 1 is the configuration we would select</strong>.</li>
   </ul>
 
   <!-- 7. Error Analysis -->
@@ -290,8 +292,19 @@
     <figcaption>Figure 5. Row-normalized confusion matrices on the held-out test split (1,100 pairs) for Unimodal A (RGB), Unimodal B (Depth-Geometry), Simple Late Fusion, and Improved Cross-Attention Gated Fusion.</figcaption>
   </figure>
   <ul>
-    <li><strong>Adjacent-elevation boundary confusions dominate residual errors:</strong> Across all models, `96.4%&ndash;97.7%` of test samples are assigned to the correct environment domain (`Indoor` vs. `Outdoor`). Over `85%` of remaining errors occur between adjacent camera-elevation regimes (`Level 0&ndash;10° &harr; Mid 20&ndash;30°` and `Mid 20&ndash;30° &harr; High 40&ndash;50°`), where a $10^\circ$ pitch step (`010°` vs. `020°`, or `030°` vs. `040°`) changes the vertical horizon position by less than 15% of image height.</li>
-    <li><strong>Canopy-occluded outdoor upward views (`Outdoor-High` &rarr; `Outdoor-Mid`):</strong> When an upward-tilted outdoor camera (`040&ndash;050°`) points into dense overhanging tree branches or a tall building facade rather than open sky, both RGB texture and LiDAR vertical gradient resemble `Outdoor-Mid (20&ndash;30°)` (Figure 4, Row 4).</li>
+  </ul>
+  <p>Error groups computed from the saved test confusion matrices (share of each model's misclassified test samples):</p>
+  <table>
+    <tr><th>Error group</th><th>RGB-only (388 errors)</th><th>Depth-only (78)</th><th>Simple Fusion (344)</th><th>Improved Fusion (133)</th></tr>
+    <tr><td><strong>G1</strong> Adjacent elevation, same domain</td><td>230 (59.3%)</td><td>49 (62.8%)</td><td>228 (66.3%)</td><td>91 (68.4%)</td></tr>
+    <tr><td><strong>G2</strong> Wrong domain (Indoor &harr; Outdoor)</td><td>100 (25.8%)</td><td>28 (35.9%)</td><td>49 (14.2%)</td><td>40 (30.1%)</td></tr>
+    <tr><td><strong>G3</strong> Level &harr; High, same domain</td><td>58 (14.9%)</td><td>1 (1.3%)</td><td>67 (19.5%)</td><td>2 (1.5%)</td></tr>
+  </table>
+  <ul>
+    <li><strong>G1 &ndash; Adjacent-elevation confusion (largest group, 59%&ndash;68% of errors):</strong> e.g. 25 of 103 `Outdoor-High` test samples (24.3%) are predicted `Outdoor-Mid` by Improved Fusion. A 10&deg; pitch step (`030°` vs. `040°`) moves the horizon/floor line by only a few rows at 72 &times; 96; upward outdoor views into tree canopies or tall facades hide the sky that normally marks a high view (Figure 4, Row 4). <em>Ideas:</em> higher resolution, ordinal loss on the angle.</li>
+    <li><strong>G2 &ndash; Domain errors (14%&ndash;36%):</strong> e.g. 16 of 217 `Indoor-Level` samples are predicted `Outdoor-Level`: large indoor halls and outdoor views close to a building wall have overlapping depth statistics and ambiguous appearance. Domain accuracy is 90.91% for RGB-only and 95.55%&ndash;97.73% for models that use depth.</li>
+    <li><strong>G3 &ndash; Level &harr; High (two steps apart):</strong> almost never made by models that use depth properly (1&ndash;2 cases), but frequent for RGB-only and Simple Fusion (58&ndash;67 cases), which confirms that Simple Fusion ignores the geometric cue.</li>
+    <li><strong>G4 &ndash; Following the wrong modality in a conflict:</strong> Simple Fusion fails 211 of 351 "Depth right, RGB wrong" conflicts (60.1%); Improved Fusion fails 76 (21.7%).</li>
   </ul>
 
   <!-- 8. Limitations & Conclusion -->
@@ -299,7 +312,8 @@
   <ul>
     <li><strong>Scene count per evaluation split:</strong> Because the dataset is split strictly by physical scene to prevent data leakage, `val` and `test` each contain 2 scenes (`1` indoor, `1` outdoor). Consequently, RGB appearance experiences a stronger domain shift between splits than 3D LiDAR surface geometry.</li>
     <li><strong>Single-seed main benchmark:</strong> All six configurations were trained and evaluated under an identical deterministic protocol (`seed = 42`) on the same GPU; multi-seed runs can be launched directly via <code>python train.py --config ... --seed 43</code>.</li>
-    <li><strong>Conclusion:</strong> Combining co-registered RGB appearance and 3D LiDAR geometry with auxiliary unimodal supervision, modality dropout, and validity-conditioned cross-attention improves Macro-F1 over naive late concatenation by <strong>+15.82 percentage points</strong> (`71.30% &rarr; 87.12%`, and `90.64%` with gated additive fusion), rescues <strong>51.4%</strong> of samples where both unimodal baselines fail, and prevents catastrophic collapse under complete LiDAR sensor failure (`59.36%` vs. `3.41%` Macro-F1).</li>
+    <li><strong>Labels favour depth:</strong> classes are derived from scanner metadata (`v_angle`) and are geometric by construction, which structurally favours the LiDAR modality. Models are small, trained from scratch at 72 &times; 96, and modality dropout only drops LiDAR, never RGB.</li>
+    <li><strong>Conclusion:</strong> Depth alone is already very strong (<strong>90.84%</strong> Macro-F1) because the target is geometric, and <strong>naive late fusion is worse than depth alone</strong> (71.30%). Fusion becomes competitive only when each branch is supervised separately and trained with modality dropout (87.12%&ndash;90.64%); it then outperforms Depth-only on sparse-LiDAR outdoor classes (up to +6.78 pts F1 on `Outdoor-High`), resolves most RGB&ndash;depth conflicts, rescues 19 of 37 samples where both unimodal models fail, and stays usable when LiDAR is missing (59.36%&ndash;63.99% vs. 3.41%). <strong>Cross-attention and the validity gate did not contribute on this dataset</strong>; the simpler Ablation 1 configuration is the one we would select.</li>
   </ul>
 
   <!-- 9. Links -->
