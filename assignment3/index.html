@@ -35,6 +35,13 @@
     figure { margin: 16px 0; }
     figure img { width: 100%; border: 1px solid #e1e4e8; border-radius: 6px; }
     figcaption { font-size: 0.88em; color: #666; margin-top: 6px; font-style: italic; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 12px 0; align-items: center; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; font-size: 0.92em; font-weight: 600; }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: #004080; color: #fff !important; border: 1px solid #003366; }
+    .btn-primary:hover { background: #002d5a; }
+    .btn-secondary { background: #f3f6fa; color: #004080 !important; border: 1px solid #c5d1e0; }
+    .btn-secondary:hover { background: #e6ecf5; }
   </style>
 </head>
 <body>
@@ -44,6 +51,13 @@
   <h1>Assignment 3 &ndash; Multimodal Deep Learning: Representation, Fusion, and Evaluation</h1>
   <p class="meta"><strong>Topic:</strong> 6-Class Multimodal Environment Domain &amp; Camera-Elevation Classification from Paired RGB Appearance and 3D LiDAR Depth Geometry (DIODE)</p>
   <p class="meta"><strong>Course:</strong> CO3133 Deep Learning and Its Applications &nbsp;|&nbsp; <strong>Semester:</strong> 261 &nbsp;|&nbsp; <strong>Instructor:</strong> L&ecirc; Th&agrave;nh S&aacute;ch</p>
+
+  <div class="action-bar">
+    <a class="btn btn-primary" href="CR7_A3_Report.pdf" target="_blank" rel="noopener">📄 View Final Report (PDF)</a>
+    <a class="btn btn-secondary" href="CR7_A3_Report.pdf" download="CR7_A3_Report.pdf">⬇ Download PDF</a>
+    <a class="btn btn-secondary" href="https://github.com/THVKhang/ALearning/tree/main/assignment3" target="_blank" rel="noopener">💻 Source Code (GitHub)</a>
+    <a class="btn btn-secondary" href="https://canva.link/ut73sk3j35wdwwm" target="_blank" rel="noopener">🖼 Presentation Slides</a>
+  </div>
 
   <!-- Group Members -->
   <h2>Group Members (Group CR7)</h2>
@@ -292,7 +306,8 @@
   <h2>9. Links &amp; Resources</h2>
   <ul>
     <li><strong>Source Code Repository:</strong> <a href="https://github.com/THVKhang/ALearning/tree/main/assignment3" target="_blank">GitHub &ndash; assignment3/</a></li>
-    <li><strong>Full Technical Report:</strong> <a href="https://github.com/THVKhang/ALearning/blob/main/assignment3/CR7_A3_Report.md" target="_blank">CR7_A3_Report.md</a></li>
+    <li><strong>Final Report (PDF):</strong> <a href="CR7_A3_Report.pdf" target="_blank" rel="noopener">View CR7_A3_Report.pdf</a> (<a href="CR7_A3_Report.pdf" download="CR7_A3_Report.pdf">Download PDF</a>)</li>
+    <li><strong>Presentation Slides:</strong> <a href="https://canva.link/ut73sk3j35wdwwm" target="_blank" rel="noopener">Canva slides</a></li>
     <li><strong>Scene Manifest &amp; EDA Summary:</strong> <a href="proposal/scenes_used.csv">proposal/scenes_used.csv</a> &nbsp;|&nbsp; <a href="outputs/eda/summary.md">outputs/eda/summary.md</a> &nbsp;|&nbsp; <a href="results/tables.md">results/tables.md</a></li>
     <li><strong>Checkpoints &amp; Reproduction Instructions:</strong> <a href="https://github.com/THVKhang/ALearning/blob/main/assignment3/README.md#3-setup--reproducibility-commands" target="_blank">README.md &ndash; Setup &amp; Reproducibility</a> (<code>bash run_all.sh</code>)</li>
     <li><strong>AI Usage Disclosure:</strong> <a href="https://github.com/THVKhang/ALearning/blob/main/assignment3/AI_USAGE.md" target="_blank">AI_USAGE.md</a></li>
