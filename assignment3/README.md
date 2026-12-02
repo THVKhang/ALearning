@@ -1,7 +1,7 @@
 # Assignment 3 – Multimodal Deep Learning: Representation, Fusion, and Evaluation
 
 Group CR7 (`Trần Hoàng Vỹ Khang – 2352502`, `Đỗ Đăng Khoa – 2352554`, `Dương Đăng Khoa – 2352551`).  
-Full assignment page: [index.html](index.html) | Full report: [CR7_A3_Report.md](CR7_A3_Report.md) | AI disclosure: [AI_USAGE.md](AI_USAGE.md).
+Assignment page: [GitHub Pages](https://thvkhang.github.io/ALearning/assignment3/) | Final report: [CR7_A3_Report.pdf](CR7_A3_Report.pdf) ([Markdown](CR7_A3_Report.md)) | Slides: [Canva](https://canva.link/ut73sk3j35wdwwm) | Video: [YouTube](https://youtu.be/Byd5nmEa5cE) | AI disclosure: [AI_USAGE.md](AI_USAGE.md).
 
 ---
 

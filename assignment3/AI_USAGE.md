@@ -13,7 +13,7 @@ This file is the detailed log required by handbook Section 5.1, item 3. Summary 
 
 All core problem formulations, cross-modal pair-validity checks, scene-level split designs, unimodal and multimodal architectures, ablation studies, support/conflict analyses, and report conclusions are written, executed, and owned by group CR7.
 
-Across all stages of Assignment 3, AI tools acted strictly as a **code reviewer, architecture controller, and consistency auditor**, not as a direct code modifier or autonomous author: reviewing member-written files for cleanliness and edge cases, controlling encoder and fusion tensor shapes, checking modality-dropout and validity-gating behavior under degraded LiDAR returns, and cross-checking reported tables against the committed JSON run artifacts. Every edit, training run, and verification step was performed directly by the responsible group members, as handbook Section 5.5 requires.
+Across all stages of Assignment 3, AI tools acted mainly as a **code reviewer, architecture controller, and consistency auditor**; no source code, configuration or run output was modified by an AI tool. Their tasks were: reviewing member-written files for cleanliness and edge cases, controlling encoder and fusion tensor shapes, checking modality-dropout and validity-gating behavior under degraded LiDAR returns, and cross-checking reported tables against the committed JSON run artifacts. In M3 (Entry 5) an AI tool also drafted report text and page corrections, which the group edited and verified. Every edit, training run, and verification step was performed directly by the responsible group members, as handbook Section 5.5 requires.
 
 ---
 
@@ -25,6 +25,7 @@ Across all stages of Assignment 3, AI tools acted strictly as a **code reviewer,
 | **2** | M2 Unimodal & Simple Fusion Baselines | Architecture control & code review of Modality A (`rgb_only`), Modality B (`depth_only`), and `simple_fusion` | `src/models/encoders.py`, `src/fusion/modules.py`, `src/models/multimodal.py`, `tests/test_multimodal.py` | Unit tests (`test_multimodal.py`); shape & gradient flow verification | Dương Đăng Khoa (`2352551`) |
 | **3** | M3 Improved Fusion & Ablation Design | Architecture review of bidirectional cross-modal attention, LiDAR validity-conditioned gate, auxiliary loss, and modality dropout | `src/fusion/modules.py`, `src/models/multimodal.py`, `src/engine/loss.py`, `configs/*.yaml` | Controlled ablations (`ablation_no_gate`, `ablation_no_aux`) and missing-modality stress tests | Dương Đăng Khoa (`2352551`) |
 | **4** | M3 Support/Conflict & Error Audit | Review of cross-modal support/conflict taxonomy, missing-modality evaluation, and report/web numerical consistency | `evaluate.py`, `scripts/make_report.py`, `README.md`, `index.html`, `CR7_A3_Report.md` | Cross-checking every table cell against `outputs/*/eval_test.json` and `support_conflict_test.json` | Đỗ Đăng Khoa (`2352554`) |
+| **5** | M1 Check & M3 Final Report | Handbook compliance check, report completion, page correction | `CR7_A3_Report.md/.pdf`, `index.html`, `README.md` | Cross-checking every number against `outputs/*.json`; re-running unit tests | Đỗ Đăng Khoa (`2352554`) |
 
 ---
 
@@ -98,8 +99,25 @@ Across all stages of Assignment 3, AI tools acted strictly as a **code reviewer,
 
 ---
 
+### Entry 5 — Handbook Compliance Check and Report Completion (M1 check & M3 Final)
+
+| Field | Record |
+|---|---|
+| **Tool Name & Version** | Claude Code (VS Code extension), model Claude Opus 5.5 |
+| **Member Who Used It** | Đỗ Đăng Khoa (`2352554`) |
+| **Time / Development Stage** | 17 Nov 2026 (M1 proposal check) and 30 Nov – 02 Dec 2026 (M3 Final report, page and slide outline) |
+| **Purpose / Category** | Handbook compliance check of the A3 deliverables; result analysis; report writing; page and slide-outline drafting |
+| **Affected Sections / Files** | `CR7_A3_Report.md` / `CR7_A3_Report.pdf` (new or rewritten Sections 1.1–1.5, 2.1–2.5, 3.1, 3.4, 3.6–3.9 and Section 4), `index.html` (Sections 6–8 corrected, report/slide/video links), landing `index.html`, `README.md` (corrected counts and versions), local slide outline `CR7_A3_Slides.md`. No source code, configuration or run output was changed by the tool, and no new experiment was run. |
+| **Representative Prompt** | *"bạn đọc handbook-ene-v2 xem ass3 bên tôi đủ chưa còn thiếu gì nữa ko?"* (check whether Assignment 3 is complete against the handbook); *"bạn bổ sung sao cho hoàn chỉnh đi"* (complete the missing parts of the report); *"sửa lại đi cho chuẩn"* (correct the page so it matches the report). |
+| **AI Contribution** | Listed missing deliverables and report items against Handbook Sections 3, 4 and 24–32; drafted the missing report sections (labelling and subset rule, preprocessing and example batch, training setup, experimental design, training behaviour, ablation, error taxonomy, limitations, AI disclosure); recomputed error-group counts from the saved confusion matrices; found claims that did not match the run outputs (cross-attention and gate presented as helpful, "over 85%" adjacent-elevation errors, clean/noisy LiDAR counts 900/200 instead of 950/150, peak VRAM, Python version, best Outdoor-High model). |
+| **How Output Was Edited & Verified** | Every number was cross-checked against `outputs/*/eval_{val,test}.json`, `train_summary.json`, `history.csv`, `configs/*.yaml` and `proposal/scenes_used.csv`. The group edited the wording, laid out the PDF, and confirmed the interpretations in report Sections 3.4–3.9. `tests/test_multimodal.py` was re-run and passes. |
+| **Responsible Member** | Đỗ Đăng Khoa (`2352554`), with review by Trần Hoàng Vỹ Khang (`2352502`) and Dương Đăng Khoa (`2352551`) |
+| **Verification Sources** | Saved run outputs and source code in `assignment3/`; Course Handbook Sections 3, 4, 5 and 24–32; Vasiljevic et al. (2019). |
+
+---
+
 ## Declaration of Ownership
 
-All code, multimodal data pipelines, encoder and fusion architectures, experimental runs, and scientific conclusions in Assignment 3 are written, verified, and owned by group CR7. AI tools were used strictly for code review, architecture control, and consistency verification, not for direct code modification or as a replacement for original work. Every reported number comes from an executed run on the group hardware.
+All code, multimodal data pipelines, encoder and fusion architectures, experimental runs, and scientific conclusions in Assignment 3 are written, verified, and owned by group CR7. AI tools were used for code review, architecture control, consistency verification and, in Entry 5, report drafting; no source code or experiment result was produced by an AI tool. Every reported number comes from an executed run on the group hardware.
 
 The group accepts that the instructor may interview any member and request explanation, live edits, metric interpretation, or partial reproduction (handbook Section 5.5).

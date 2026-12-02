@@ -96,7 +96,7 @@
       <td>M3 Final (60%)</td>
       <td>02 Dec 2026</td>
       <td>Improved Cross-Attention + Validity-Gated Fusion, 2 ablations, support/conflict &amp; missing-modality analysis, report</td>
-      <td class="status-done">Completed (code, experiments &amp; report) &#10003;</td>
+      <td class="status-done">Completed (code, experiments, report, slides &amp; video) &#10003;</td>
     </tr>
   </table>
 
@@ -339,17 +339,19 @@
   <!-- 10. AI Usage Disclosure -->
   <h2>10. AI Usage Disclosure</h2>
   <p>Generative AI tools (Claude Code / Antigravity AI Assistant) were used in this assignment
-     strictly for <strong>code review, architecture control, cross-modal compliance verification,
-     and numerical consistency auditing</strong>, not for direct code modification or autonomous
-     authoring. Specifically, the tool was used to: (1) review cross-modal pair integrity (7,195
+     for <strong>code review, architecture control, cross-modal compliance verification,
+     numerical consistency auditing, and report drafting</strong>; no source code, configuration or
+     run output was modified by an AI tool. Specifically, the tool was used to: (1) review cross-modal pair integrity (7,195
      co-registered RGB&ndash;LiDAR pairs) and scene-disjoint split leakage checks against Handbook
      Sections 27, 28.1, and 28.2; (2) control the symmetric encoder architecture (`463,974`
      parameters per modality) and review the validity-conditioned gated cross-attention, auxiliary
      unimodal supervision, and training modality-dropout mechanisms; and (3) audit the four-regime
      support/conflict taxonomy and cross-check every reported number against the committed JSON run
-     artifacts under <code>assignment3/outputs/</code>. All source code, model implementations,
+     artifacts under <code>assignment3/outputs/</code>; and (4) in M3, check the deliverables against the
+     handbook, draft missing report sections, and correct page claims that did not match the run
+     outputs (log entry 5). All source code, model implementations,
      training runs, figures, and report conclusions were written, executed, and verified line by
-     line by the three group members on group hardware. Full nine-field disclosure logs are recorded
+     line by the three group members on group hardware; AI-drafted report text was edited and verified by the group. Full nine-field disclosure logs are recorded
      in <a href="https://github.com/THVKhang/ALearning/blob/main/assignment3/AI_USAGE.md" target="_blank"><code>AI_USAGE.md</code></a>.</p>
 
 </body>
