@@ -236,6 +236,7 @@ assignment1/outputs/*/*
 !assignment1/outputs/*/history.json
 !assignment1/outputs/*/metrics_test.json
 assignment2/CR7_A2_Slides.md
+assignment3/CR7_A3_Slides.md
 assignment2/demo.py
 
 assignment2/outputs/*
